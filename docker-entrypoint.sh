@@ -13,6 +13,7 @@ if [ -z "${APP_URL:-}" ] && [ -n "${RENDER_EXTERNAL_URL:-}" ]; then
 fi
 
 echo "Caching configuration, routes and views..."
+php artisan config:clear
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
