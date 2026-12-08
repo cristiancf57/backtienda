@@ -61,7 +61,10 @@ RUN composer dump-autoload --optimize --no-dev --no-interaction \
     && chown -R www-data:www-data storage bootstrap/cache \
     && chmod +x docker-entrypoint.sh
 
+# Railway proves $PORT; Render uses default port 80.
+# We'll let the entrypoint decide the actual listen port.
 EXPOSE 80
 
 ENTRYPOINT ["/var/www/html/docker-entrypoint.sh"]
+# Por defecto Apache2-foreground; Railway sobrescribe si hay $PORT.
 CMD ["apache2-foreground"]
