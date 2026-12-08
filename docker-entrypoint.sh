@@ -34,4 +34,9 @@ until php artisan migrate --force; do
     sleep 3
 done
 
+echo "=== DB CONFIGURATION AFTER CACHE ==="
+php artisan tinker --execute 'echo config("database.connections.pgsql.host")'
+php artisan tinker --execute 'print_r(config("database.connections.pgsql"))' 2>/dev/null | head -10
+echo "======================================="
+
 exec apache2-foreground
