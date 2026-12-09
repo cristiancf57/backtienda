@@ -17,6 +17,9 @@ if [ -n "${PORT:-}" ] && [ "$PORT" != "80" ]; then
     # Sustituimos la línea Listen 80 por Listen $PORT en los config de Apache.
     # Los archivos de sitio vienen ya ajustados por el Dockerfile; hacemos un sed global.
     find /etc/apache2 -type f -name '*.conf' -exec sed -i 's/^Listen 80$/Listen "'"$PORT"'"/' {} \;
+    # Movemos también el VirtualHost al nuevo puerto para que se sirva el
+    # DocumentRoot de Laravel (public/) en lugar del DocumentRoot por defecto.
+    find /etc/apache2 -type f -name '*.conf' -exec sed -i 's/<VirtualHost \*:80>/<VirtualHost *:'"$PORT"'>/' {} \;
     # También actualizar httpd.conf si existe
     find /etc/apache2 -type f -name 'httpd.conf' -exec sed -i 's/^Listen 80$/Listen "'"$PORT"'"/' {} \;
 fi
